@@ -1,0 +1,23 @@
+[Unit]
+Description=News detective (FinancialJuice vs Polymarket timing; places no orders)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=news-detective
+WorkingDirectory=/opt/news-detective
+EnvironmentFile=/etc/news-detective.env
+Environment=PYTHONUNBUFFERED=1
+Environment=ND_DB=/var/lib/news-detective/news_detective.sqlite
+ExecStart=/opt/news-detective/.venv/bin/python -m news_detective run
+Restart=always
+RestartSec=10
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/news-detective
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
